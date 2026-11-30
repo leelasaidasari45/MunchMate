@@ -63,12 +63,13 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 // ─── API Routes ───────────────────────────────────────────────────────────────
-app.use('/api/auth', authRoutes);
-app.use('/api/restaurants', restaurantRoutes);
-app.use('/api/menu', menuRoutes);
-app.use('/api/tables', tableRoutes);
-app.use('/api/orders', orderRoutes);
-app.use('/api/contact', contactRoutes);
+// Support both /api/* and root /* paths so requests succeed whether VITE_API_URL has /api or not
+app.use(['/api/auth', '/auth'], authRoutes);
+app.use(['/api/restaurants', '/restaurants'], restaurantRoutes);
+app.use(['/api/menu', '/menu'], menuRoutes);
+app.use(['/api/tables', '/tables'], tableRoutes);
+app.use(['/api/orders', '/orders'], orderRoutes);
+app.use(['/api/contact', '/contact'], contactRoutes);
 
 // ─── Health Check & Root Routes ───────────────────────────────────────────────
 // Root route for Render ping and browser verification
