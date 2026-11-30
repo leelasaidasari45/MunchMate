@@ -2,8 +2,12 @@ import axios from 'axios';
 
 // Create a single Axios instance for all API calls
 // The base URL comes from .env so we can easily switch between dev and production
+const rawApiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+// Remove trailing slash if present to avoid double-slash endpoints like //restaurants
+const baseURL = rawApiUrl.replace(/\/+$/, '');
+
 const API = axios.create({
-  baseURL: import.meta.env.VITE_API_URL,
+  baseURL,
 });
 
 // Interceptor: automatically attach the JWT token to every request

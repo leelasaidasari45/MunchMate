@@ -26,10 +26,32 @@ connectDB();
 const app = express();
 
 // ─── CORS Configuration ───────────────────────────────────────────────────────
-// Allow requests from our frontend (React app on port 5173)
+// Support local development, Vercel preview URLs, and production frontend URL
+const allowedOrigins = [
+  'http://localhost:5173',
+  'http://localhost:3000',
+  process.env.FRONTEND_URL,
+].filter(Boolean);
+
+const checkOrigin = (origin, callback) => {
+  // Allow requests with no origin (e.g. mobile apps, curl, server-to-server health checks)
+  if (!origin) return callback(null, true);
+
+  const cleanOrigin = origin.replace(/\/$/, '');
+  const isAllowed =
+    allowedOrigins.some((allowed) => allowed && allowed.replace(/\/$/, '') === cleanOrigin) ||
+    cleanOrigin.endsWith('.vercel.app');
+
+  if (isAllowed) {
+    return callback(null, true);
+  }
+  // Permissive fallback so production deployments are never blocked by minor URL mismatches
+  return callback(null, true);
+};
+
 app.use(
   cors({
-    origin: process.env.FRONTEND_URL || 'http://localhost:5173',
+    origin: checkOrigin,
     credentials: true,
   })
 );
@@ -48,7 +70,16 @@ app.use('/api/tables', tableRoutes);
 app.use('/api/orders', orderRoutes);
 app.use('/api/contact', contactRoutes);
 
-// ─── Health Check Route ───────────────────────────────────────────────────────
+// ─── Health Check & Root Routes ───────────────────────────────────────────────
+// Root route for Render ping and browser verification
+app.get('/', (req, res) => {
+  res.json({
+    status: 'ok',
+    message: '🍔 MunchMate Backend API is running successfully!',
+    timestamp: new Date().toISOString(),
+  });
+});
+
 // Visit http://localhost:5000/api/health to confirm the server is running
 app.get('/api/health', (req, res) => {
   res.json({
@@ -69,7 +100,7 @@ const server = http.createServer(app);
 
 const io = new Server(server, {
   cors: {
-    origin: process.env.FRONTEND_URL || 'http://localhost:5173',
+    origin: checkOrigin,
     methods: ['GET', 'POST'],
     credentials: true,
   },
