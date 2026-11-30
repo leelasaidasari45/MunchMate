@@ -1,0 +1,169 @@
+/* ─── MunchMate Footer Styles (Matching Reference Design) ─────────────────── */
+.footer-redesign {
+  background-color: #24140F;
+  color: #D3C9C5;
+  padding: 3rem 1.5rem 1.5rem;
+  font-family: inherit;
+}
+
+.footer-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+/* Top Row */
+.footer-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Brand Box */
+.footer-brand-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.footer-brand-link {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+}
+
+.footer-logo-img {
+  height: 38px;
+  width: auto;
+  object-fit: contain;
+}
+
+.footer-logo-fallback {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.footer-hat-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: rgba(232, 68, 10, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.footer-logo-title {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  letter-spacing: -0.5px;
+}
+
+.footer-brand-tagline {
+  font-size: 0.82rem;
+  color: #A39691;
+  font-weight: 500;
+}
+
+/* Nav Links */
+.footer-nav-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.8rem;
+}
+
+.footer-link {
+  color: #D3C9C5;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer-link:hover {
+  color: #FF7A00;
+}
+
+/* Social Icons */
+.footer-social-icons {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.social-icon-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.07);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  transition: all 0.2s ease;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  text-decoration: none;
+}
+
+.social-icon-btn:hover {
+  background: #E8440A;
+  color: #FFFFFF;
+  border-color: #E8440A;
+  transform: translateY(-2px);
+}
+
+/* Discreet Owner Links */
+.footer-extra-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1rem 0;
+  font-size: 0.78rem;
+  color: #7A6C66;
+}
+
+.footer-extra-links a {
+  color: #A39691;
+  text-decoration: underline;
+  transition: color 0.2s;
+}
+
+.footer-extra-links a:hover {
+  color: #FF7A00;
+}
+
+/* Bottom Row */
+.footer-bottom-row {
+  padding-top: 1.25rem;
+  text-align: center;
+}
+
+.footer-bottom-row p {
+  font-size: 0.82rem;
+  color: #8C7D77;
+}
+
+/* Responsiveness */
+@media (max-width: 900px) {
+  .footer-top-row {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1.5rem;
+  }
+  .footer-brand-box {
+    align-items: center;
+  }
+  .footer-nav-links {
+    justify-content: center;
+    gap: 1.2rem;
+  }
+}

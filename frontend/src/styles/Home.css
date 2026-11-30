@@ -1,0 +1,589 @@
+/* ─── MunchMate Restaurant Discovery Page (Home.css) ──────────────────────── */
+
+.restaurant-discovery-page {
+  background-color: #FFF8F0;
+  color: #261713;
+  min-height: 100vh;
+  padding-bottom: 5rem;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow-x: hidden;
+}
+
+/* ──────────────────────────────────────────────────────────────────────────── */
+/* SECTION 2: HERO SECTION                                                      */
+/* ──────────────────────────────────────────────────────────────────────────── */
+.explore-hero-section {
+  position: relative;
+  background-color: #FFF8F0;
+  padding: 2rem 2rem 1.25rem;
+  overflow: hidden;
+}
+
+/* Soft organic peach wave in the top-right background */
+.explore-organic-swoosh {
+  position: absolute;
+  top: -80px;
+  right: -80px;
+  width: 760px;
+  height: 760px;
+  background: radial-gradient(circle at 65% 35%, #FDE4D0 0%, #FDEEDF 45%, rgba(255, 248, 240, 0) 72%);
+  border-radius: 42% 58% 68% 32% / 35% 45% 55% 65%;
+  z-index: 0;
+  pointer-events: none;
+  filter: blur(1px);
+}
+
+.explore-hero-container {
+  max-width: 1260px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  align-items: center;
+  gap: 2.25rem;
+  position: relative;
+  z-index: 1;
+}
+
+/* Left Column */
+.explore-hero-left {
+  display: flex;
+  flex-direction: column;
+}
+
+.explore-hero-title {
+  font-size: 3.25rem;
+  font-weight: 800;
+  line-height: 1.12;
+  color: #261713;
+  letter-spacing: -1px;
+  margin-bottom: 0.45rem;
+}
+
+.explore-hero-subtitle {
+  font-size: 1.08rem;
+  color: #6B5B53;
+  line-height: 1.45;
+  margin-bottom: 1.35rem;
+}
+
+/* Rounded Capsule Search Bar */
+.explore-search-bar {
+  display: flex;
+  align-items: center;
+  background: #FFFFFF;
+  border: 1.5px solid #FFE2CD;
+  border-radius: 50px;
+  padding: 0.35rem 0.4rem 0.35rem 1.25rem;
+  box-shadow: 0 6px 20px rgba(38, 23, 19, 0.05);
+  max-width: 500px;
+  transition: all 0.25s ease;
+}
+
+.explore-search-bar:focus-within {
+  border-color: #E8440A;
+  box-shadow: 0 8px 24px rgba(232, 68, 10, 0.12);
+}
+
+.search-input-field {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex: 1;
+}
+
+.search-lens-icon {
+  color: #8C7D77;
+  flex-shrink: 0;
+}
+
+.search-text-input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 0.98rem;
+  color: #261713;
+  font-family: inherit;
+  font-weight: 500;
+}
+
+.search-text-input::placeholder {
+  color: #9C8E88;
+}
+
+.explore-search-submit-btn {
+  background: linear-gradient(135deg, #FF7A00 0%, #E8440A 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 50px;
+  padding: 0.65rem 1.5rem;
+  font-size: 0.92rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(232, 68, 10, 0.28);
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  flex-shrink: 0;
+}
+
+.explore-search-submit-btn:hover {
+  transform: translateY(-1px) scale(1.02);
+  box-shadow: 0 6px 18px rgba(232, 68, 10, 0.38);
+}
+
+/* Right Column: Hero Pizza Showcase */
+.explore-hero-right {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2;
+}
+
+.hero-pizza-display {
+  position: relative;
+  width: 100%;
+  max-width: 580px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-pizza-ambient-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, rgba(255, 122, 0, 0.12) 0%, rgba(255, 248, 240, 0) 70%);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hero-pizza-wrapper {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 16px 36px rgba(38, 23, 19, 0.12);
+}
+
+.hero-pizza-image {
+  width: 100%;
+  height: auto;
+  max-height: 400px;
+  object-fit: cover;
+  border-radius: 28px;
+  transition: transform 0.35s ease;
+  display: block;
+}
+
+.hero-pizza-wrapper:hover .hero-pizza-image {
+  transform: scale(1.025);
+}
+
+/* Soft ambient floor shadow beneath the food/cutting board */
+.hero-pizza-floor-shadow {
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 78%;
+  height: 25px;
+  background: radial-gradient(ellipse at center, rgba(65, 30, 15, 0.22) 0%, rgba(65, 30, 15, 0.06) 55%, transparent 80%);
+  border-radius: 50%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Decorative Accent Rays on Pizza */
+.pizza-accent-rays {
+  position: absolute;
+  top: 15px;
+  right: -12px;
+  display: flex;
+  gap: 4px;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.pizza-accent-rays span {
+  display: inline-block;
+  width: 3.5px;
+  height: 14px;
+  background-color: #E8440A;
+  border-radius: 3px;
+}
+
+.pizza-accent-rays span:nth-child(1) { transform: rotate(-25deg); height: 10px; }
+.pizza-accent-rays span:nth-child(2) { transform: rotate(0deg); height: 16px; }
+.pizza-accent-rays span:nth-child(3) { transform: rotate(25deg); height: 10px; }
+
+/* Fallback Stylized Pizza Graphic when URL is waiting to be pasted */
+.hero-pizza-placeholder {
+  position: relative;
+  width: 100%;
+  min-height: 240px;
+  background: linear-gradient(135deg, #FFFFFF 0%, #FFF3EC 100%);
+  border: 2px dashed rgba(232, 68, 10, 0.35);
+  border-radius: 28px;
+  box-shadow: 0 12px 28px rgba(38, 23, 19, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.pizza-placeholder-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.pizza-big-emoji {
+  font-size: 4rem;
+  line-height: 1;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.12));
+}
+
+.pizza-placeholder-text strong {
+  font-size: 1rem;
+  color: #261713;
+  display: block;
+  margin-bottom: 0.2rem;
+}
+
+.pizza-placeholder-text p {
+  font-size: 0.85rem;
+  color: #6B5B53;
+}
+
+.pizza-placeholder-text code {
+  background: #FFF1EC;
+  color: #E8440A;
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 0.82rem;
+}
+
+
+/* ──────────────────────────────────────────────────────────────────────────── */
+/* SECTION 3: FOOD CATEGORY FILTERS                                             */
+/* ──────────────────────────────────────────────────────────────────────────── */
+.category-filters-section {
+  padding: 0.75rem 2rem 1.25rem;
+}
+
+.category-filters-container {
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.category-pills-row {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.category-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 1.2rem;
+  border-radius: 50px;
+  background: #FFFFFF;
+  border: 1.5px solid #FFE2CD;
+  color: #261713;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(38, 23, 19, 0.03);
+  transition: all 0.22s ease;
+  white-space: nowrap;
+}
+
+.category-pill-btn:hover {
+  border-color: #E8440A;
+  color: #E8440A;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(232, 68, 10, 0.12);
+}
+
+.category-pill-btn.active {
+  background: linear-gradient(135deg, #FF7A00 0%, #E8440A 100%);
+  color: #FFFFFF;
+  border-color: transparent;
+  box-shadow: 0 4px 14px rgba(232, 68, 10, 0.28);
+}
+
+.category-pill-btn.active .cat-icon {
+  color: #FFFFFF;
+}
+
+.cat-icon {
+  color: #E8440A;
+  transition: color 0.2s ease;
+}
+
+/* "More ∨" Dropdown Menu Wrapper */
+.more-category-wrapper {
+  position: relative;
+}
+
+.more-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.chevron-icon {
+  transition: transform 0.2s ease;
+}
+
+.chevron-icon.open {
+  transform: rotate(180deg);
+}
+
+.more-cuisines-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  background: #FFFFFF;
+  border: 1.5px solid #FFE2CD;
+  border-radius: 14px;
+  box-shadow: 0 10px 28px rgba(38, 23, 19, 0.12);
+  padding: 0.4rem;
+  min-width: 170px;
+  z-index: 50;
+  animation: fadeIn 0.18s ease;
+}
+
+.more-menu-item {
+  width: 100%;
+  padding: 0.5rem 0.9rem;
+  border: none;
+  background: transparent;
+  text-align: left;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #261713;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.more-menu-item:hover {
+  background: #FFF1EC;
+  color: #E8440A;
+}
+
+.more-menu-item.selected {
+  background: #E8440A;
+  color: #FFFFFF;
+}
+
+
+/* ──────────────────────────────────────────────────────────────────────────── */
+/* SECTION 4: RESTAURANT LISTING GRID (3 Columns Desktop)                       */
+/* ──────────────────────────────────────────────────────────────────────────── */
+.restaurant-grid-section {
+  padding: 0.5rem 2rem 3rem;
+}
+
+.restaurant-grid-container {
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+/* Active filter bar */
+.active-filter-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+  background: #FFFFFF;
+  border: 1.5px solid #FFE2CD;
+  border-radius: 12px;
+  padding: 0.6rem 1.15rem;
+  box-shadow: 0 3px 10px rgba(38, 23, 19, 0.03);
+}
+
+.filter-summary {
+  font-size: 0.9rem;
+  color: #6B5B53;
+}
+
+.filter-summary strong {
+  color: #E8440A;
+}
+
+.btn-reset-filters {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: none;
+  border: none;
+  color: #E8440A;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.btn-reset-filters:hover {
+  color: #C73A08;
+  text-decoration: underline;
+}
+
+/* 3-Column Desktop Grid */
+.discovery-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+/* Loader wrapper */
+.discovery-loader-wrapper {
+  display: flex;
+  justify-content: center;
+  padding: 4rem 0;
+}
+
+/* Error Alert */
+.discovery-error-alert {
+  background: #FEF2F2;
+  border: 1px solid #FCA5A5;
+  color: #DC2626;
+  padding: 1rem 1.25rem;
+  border-radius: 12px;
+  margin-bottom: 2rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+/* Empty State */
+.discovery-empty-state {
+  background: #FFFFFF;
+  border: 1.5px solid #FFE2CD;
+  border-radius: 24px;
+  padding: 4rem 2rem;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(38, 23, 19, 0.04);
+  max-width: 580px;
+  margin: 2rem auto;
+}
+
+.empty-dish-icon {
+  font-size: 3.8rem;
+  margin-bottom: 1rem;
+  display: inline-block;
+}
+
+.discovery-empty-state h3 {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: #261713;
+  margin-bottom: 0.6rem;
+}
+
+.discovery-empty-state p {
+  font-size: 0.95rem;
+  color: #6B5B53;
+  line-height: 1.55;
+  margin-bottom: 2rem;
+}
+
+.btn-discovery-reset {
+  background: linear-gradient(135deg, #FF7A00 0%, #E8440A 100%);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 50px;
+  padding: 0.8rem 1.8rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(232, 68, 10, 0.3);
+  transition: all 0.2s ease;
+}
+
+.btn-discovery-reset:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(232, 68, 10, 0.4);
+}
+
+
+/* ──────────────────────────────────────────────────────────────────────────── */
+/* RESPONSIVE DESIGN (TABLETS & MOBILE)                                        */
+/* ──────────────────────────────────────────────────────────────────────────── */
+
+@media (max-width: 1080px) {
+  .explore-hero-container {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 2.5rem;
+  }
+
+  .explore-hero-left {
+    align-items: center;
+  }
+
+  .explore-search-bar {
+    width: 100%;
+  }
+
+  .discovery-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.75rem;
+  }
+
+  .category-pills-row {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .explore-hero-title {
+    font-size: 2.5rem;
+  }
+
+  .explore-hero-subtitle {
+    font-size: 1rem;
+  }
+
+  .discovery-cards-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .explore-search-bar {
+    flex-direction: column;
+    border-radius: 20px;
+    padding: 0.75rem;
+    gap: 0.75rem;
+  }
+
+  .search-input-field {
+    width: 100%;
+    padding: 0 0.5rem;
+  }
+
+  .explore-search-submit-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}

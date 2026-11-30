@@ -1,0 +1,308 @@
+/* ─── MunchMate Restaurant Details Styles ─────────────────────────────────── */
+.restaurant-details-page {
+  padding-bottom: 6rem;
+}
+
+/* ─── Restaurant Header Banner ─────────────────────────────────────────────── */
+.details-hero {
+  background: #ffffff;
+  border-bottom: 1px solid var(--border);
+}
+
+.details-cover {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  background: #e5e7eb;
+}
+
+.details-cover-placeholder {
+  width: 100%;
+  height: 240px;
+  background: linear-gradient(135deg, #FFD8CC 0%, #FFF1EC 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4rem;
+}
+
+.details-header-card {
+  max-width: 1200px;
+  margin: -60px auto 0;
+  padding: 0 1.5rem;
+  position: relative;
+  z-index: 2;
+}
+
+.details-header-inner {
+  background: #ffffff;
+  border-radius: var(--radius-lg);
+  padding: 1.75rem 2rem;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.details-title-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.details-name {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.details-status-badge {
+  padding: 0.3rem 0.8rem;
+  border-radius: 100px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.details-status-badge.open {
+  background: var(--success-light);
+  color: var(--success);
+}
+
+.details-status-badge.closed {
+  background: var(--danger-light);
+  color: var(--danger);
+}
+
+.details-cuisine-text {
+  color: var(--primary);
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-bottom: 0.75rem;
+}
+
+.details-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.meta-item svg {
+  color: var(--text-muted);
+}
+
+.details-side-box {
+  background: var(--bg);
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-light);
+  text-align: right;
+  min-width: 220px;
+}
+
+.side-box-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 0.25rem;
+}
+
+.side-box-value {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+/* ─── Menu Area ────────────────────────────────────────────────────────────── */
+.details-content-wrapper {
+  max-width: 1200px;
+  margin: 2.5rem auto 0;
+  padding: 0 1.5rem;
+}
+
+.menu-controls-card {
+  background: #ffffff;
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+  margin-bottom: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.menu-filter-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.menu-search-input {
+  max-width: 320px;
+}
+
+.veg-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 100px;
+  border: 1.5px solid #22c55e;
+  background: #ffffff;
+  color: #16a34a;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.veg-toggle-btn.active {
+  background: #22c55e;
+  color: #ffffff;
+}
+
+.category-tabs-row {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 0.25rem;
+}
+
+.category-tabs-row::-webkit-scrollbar {
+  display: none;
+}
+
+.cat-tab-btn {
+  padding: 0.5rem 1.1rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-size: 0.9rem;
+  border: 1px solid transparent;
+  white-space: nowrap;
+  transition: all 0.2s;
+  cursor: pointer;
+}
+
+.cat-tab-btn:hover {
+  color: var(--primary);
+  background: #fff;
+  border-color: var(--border);
+}
+
+.cat-tab-btn.active {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+/* ─── Sticky Bottom Cart Summary ───────────────────────────────────────────── */
+.floating-cart-bar {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 3rem);
+  max-width: 800px;
+  background: var(--secondary);
+  color: #ffffff;
+  padding: 1rem 1.75rem;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 100;
+  animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translate(-50%, 100%);
+    opacity: 0;
+  }
+  to {
+    transform: translate(-50%, 0);
+    opacity: 1;
+  }
+}
+
+.floating-cart-info h4 {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.floating-cart-info p {
+  font-size: 0.85rem;
+  color: #9CA3AF;
+}
+
+.floating-cart-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.floating-cart-total {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #FFB800;
+}
+
+.floating-checkout-btn {
+  background: var(--primary);
+  color: #ffffff;
+  padding: 0.65rem 1.35rem;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  font-size: 0.95rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: background 0.2s;
+}
+
+.floating-checkout-btn:hover {
+  background: var(--primary-dark);
+}
+
+@media (max-width: 768px) {
+  .details-header-inner {
+    flex-direction: column;
+  }
+  .details-side-box {
+    text-align: left;
+    width: 100%;
+  }
+  .floating-cart-bar {
+    flex-direction: column;
+    gap: 0.75rem;
+    text-align: center;
+    bottom: 1rem;
+  }
+}
+

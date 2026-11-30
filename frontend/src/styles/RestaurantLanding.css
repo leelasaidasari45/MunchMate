@@ -1,0 +1,146 @@
+/* ─── MunchMate Restaurant Partner Landing Page Styles ───────────────────── */
+.partner-hero {
+  background: linear-gradient(135deg, #1A1A2E 0%, #2A2A46 100%);
+  color: #ffffff;
+  padding: 5rem 1.5rem 6rem;
+  text-align: center;
+}
+
+.partner-hero-content {
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+.partner-badge {
+  display: inline-block;
+  background: rgba(232, 68, 10, 0.25);
+  color: #FF8F66;
+  border: 1px solid rgba(232, 68, 10, 0.4);
+  padding: 0.35rem 1rem;
+  border-radius: 100px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 1.5rem;
+}
+
+.partner-title {
+  font-size: 3.2rem;
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 1.25rem;
+}
+
+.partner-title span {
+  color: var(--primary);
+}
+
+.partner-subtitle {
+  font-size: 1.2rem;
+  color: #D1D5DB;
+  line-height: 1.6;
+  margin-bottom: 2.5rem;
+}
+
+.partner-cta-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.partner-cta-row .btn-primary {
+  padding: 0.9rem 2.2rem;
+  font-size: 1.05rem;
+}
+
+/* ─── Stats Banner ─────────────────────────────────────────────────────────── */
+.partner-stats-bar {
+  max-width: 1000px;
+  margin: -45px auto 4rem;
+  background: #ffffff;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 2rem;
+  text-align: center;
+  position: relative;
+  z-index: 10;
+}
+
+.p-stat h3 {
+  font-size: 2.2rem;
+  font-weight: 900;
+  color: var(--primary);
+  margin-bottom: 0.25rem;
+}
+
+.p-stat p {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* ─── Benefits Section ─────────────────────────────────────────────────────── */
+.partner-benefits {
+  max-width: 1150px;
+  margin: 0 auto 5rem;
+  padding: 0 1.5rem;
+}
+
+.benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+.benefit-card {
+  background: #ffffff;
+  border-radius: var(--radius-lg);
+  padding: 2.25rem 1.75rem;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s;
+}
+
+.benefit-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.benefit-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-md);
+  background: var(--primary-light);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.25rem;
+}
+
+.benefit-card h3 {
+  font-size: 1.2rem;
+  font-weight: 800;
+  margin-bottom: 0.6rem;
+  color: var(--text-primary);
+}
+
+.benefit-card p {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+@media (max-width: 850px) {
+  .partner-title { font-size: 2.4rem; }
+  .partner-stats-bar { grid-template-columns: 1fr; gap: 1.5rem; margin-top: -20px; }
+  .benefits-grid { grid-template-columns: 1fr; }
+}
+

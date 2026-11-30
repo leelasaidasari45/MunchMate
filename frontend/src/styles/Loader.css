@@ -1,0 +1,27 @@
+/* Loader.css */
+.loader-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+.loader-fullpage {
+  position: fixed;
+  inset: 0;
+  background: var(--bg);
+  z-index: 9999;
+}
+.spinner {
+  border-radius: 50%;
+  border: 3px solid var(--border);
+  border-top-color: var(--primary);
+  animation: spin 0.7s linear infinite;
+}
+.spinner-small  { width: 20px; height: 20px; }
+.spinner-medium { width: 40px; height: 40px; border-width: 4px; }
+.spinner-large  { width: 60px; height: 60px; border-width: 5px; }
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+

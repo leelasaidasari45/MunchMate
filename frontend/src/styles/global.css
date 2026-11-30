@@ -1,0 +1,235 @@
+/* ─── MunchMate Global Styles ─────────────────────────────────────────────── */
+/* Design system colors from the UI design image */
+
+:root {
+  --primary: #E8440A;         /* MunchMate primary orange */
+  --primary-dark: #C73A08;    /* Darker shade for hover */
+  --primary-light: #FFF1EC;   /* Very light orange for backgrounds */
+  --secondary-orange: #FF7A00;/* Secondary orange */
+  --bg: #FFF8F0;              /* Warm cream-colored background */
+  --card-bg: #FFFFFF;         /* Crisp white card background */
+  --text-primary: #261713;    /* Deep warm espresso text */
+  --text-secondary: #6B5B53;  /* Warm secondary text */
+  --text-muted: #9CA3AF;
+  --footer-bg: #24140F;       /* Deep dark footer background */
+  --border: #F0ECE8;          /* Warm subtle border */
+  --border-light: #F7F3EE;
+  --success: #22C55E;
+  --success-light: #F0FDF4;
+  --warning: #F59E0B;
+  --warning-light: #FFFBEB;
+  --danger: #EF4444;
+  --danger-light: #FEF2F2;
+  --shadow-sm: 0 2px 8px rgba(38, 23, 19, 0.05);
+  --shadow-md: 0 6px 20px rgba(38, 23, 19, 0.08);
+  --shadow-lg: 0 12px 36px rgba(38, 23, 19, 0.12);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+}
+
+/* Reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background-color: var(--bg);
+  color: var(--text-primary);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ─── Utility Classes ─────────────────────────────────────────────────────── */
+.main-content {
+  min-height: calc(100vh - 70px - 280px);
+}
+
+/* Primary button */
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+  padding: 0.6rem 1.4rem;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: background 0.2s, transform 0.1s;
+  display: inline-block;
+  border: none;
+  cursor: pointer;
+}
+.btn-primary:hover {
+  background: var(--primary-dark);
+  transform: translateY(-1px);
+}
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Outline button */
+.btn-outline {
+  background: transparent;
+  color: var(--primary);
+  padding: 0.6rem 1.4rem;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.9rem;
+  border: 2px solid var(--primary);
+  transition: all 0.2s;
+  display: inline-block;
+  cursor: pointer;
+}
+.btn-outline:hover {
+  background: var(--primary);
+  color: #fff;
+}
+
+/* Card */
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-light);
+  padding: 1.5rem;
+}
+
+/* Form input */
+.form-input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  background: #fff;
+  transition: border-color 0.2s;
+  outline: none;
+}
+.form-input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(232, 68, 10, 0.1);
+}
+.form-input::placeholder {
+  color: var(--text-muted);
+}
+
+/* Form label */
+.form-label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.4rem;
+}
+
+/* Form group */
+.form-group {
+  margin-bottom: 1.2rem;
+}
+
+/* Error text */
+.error-text {
+  color: var(--danger);
+  font-size: 0.8rem;
+  margin-top: 0.3rem;
+}
+
+/* Success text */
+.success-text {
+  color: var(--success);
+  font-size: 0.85rem;
+}
+
+/* Alert boxes */
+.alert {
+  padding: 0.9rem 1.2rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+}
+.alert-error {
+  background: var(--danger-light);
+  color: var(--danger);
+  border: 1px solid #fca5a5;
+}
+.alert-success {
+  background: var(--success-light);
+  color: #16a34a;
+  border: 1px solid #86efac;
+}
+.alert-warning {
+  background: var(--warning-light);
+  color: #92400e;
+  border: 1px solid #fcd34d;
+}
+
+/* Status badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.75rem;
+  border-radius: 100px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.badge-confirmed  { background: #EFF6FF; color: #2563EB; }
+.badge-scheduled  { background: #F5F3FF; color: #7C3AED; }
+.badge-preparing  { background: var(--warning-light); color: #D97706; }
+.badge-ready      { background: var(--success-light); color: #16A34A; }
+.badge-completed  { background: #F0FDF4; color: #15803D; }
+.badge-cancelled  { background: var(--danger-light); color: #DC2626; }
+.badge-no-show    { background: #FFF7ED; color: #C2410C; }
+
+/* Container */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* Section spacing */
+.section {
+  padding: 4rem 0;
+}
+
+/* Divider */
+.divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 1.5rem 0;
+}
+
+/* ─── Responsive Helpers ─────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .section { padding: 2.5rem 0; }
+  .container { padding: 0 1rem; }
+}
+
