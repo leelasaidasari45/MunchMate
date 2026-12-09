@@ -39,7 +39,8 @@ const Navbar = () => {
   };
 
   const isHomeActive = location.pathname === '/';
-  const isRestaurantsActive = location.pathname === '/home';
+  const isRestaurantsActive =
+    location.pathname === '/home' || location.pathname.startsWith('/restaurant/');
   const isAboutActive = location.pathname === '/about';
 
   return (

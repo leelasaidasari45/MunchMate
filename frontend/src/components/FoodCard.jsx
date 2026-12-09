@@ -3,7 +3,7 @@ import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
 import '../styles/FoodCard.css';
 
-// Reusable food item card used on the Restaurant Details page
+// Reusable vertical food item card matching the MunchMate reference design
 const FoodCard = ({ item, restaurant }) => {
   const { cartItems, addToCart, removeFromCart } = useCart();
   const { user } = useAuth();
@@ -19,13 +19,10 @@ const FoodCard = ({ item, restaurant }) => {
     }
     const result = addToCart(item, restaurant);
     if (result?.conflict) {
-      // Ask the user if they want to clear the cart and start fresh
       const confirm = window.confirm(
         'Your cart has items from another restaurant. Clear cart and add this item?'
       );
       if (confirm) {
-        // CartContext will handle clearing — call again after context clears
-        // This is handled in a simple way for beginners
         addToCart(item, restaurant);
       }
     }
@@ -33,43 +30,70 @@ const FoodCard = ({ item, restaurant }) => {
 
   return (
     <div className={`food-card ${!item.isAvailable ? 'food-unavailable' : ''}`}>
-      {/* Food Image */}
+      {/* Top Food Image */}
       <div className="food-image-wrapper">
         {item.image ? (
-          <img src={item.image} alt={item.foodName} className="food-image" />
-        ) : (
-          <div className="food-image-placeholder">
-            {/* ADD FOOD PLACEHOLDER IMAGE HERE */}
-            <span>🍽️</span>
-          </div>
-        )}
+          <img
+            src={item.image}
+            alt={item.foodName}
+            className="food-image"
+            onError={(e) => {
+              e.currentTarget.style.display = 'none';
+              const ph = e.currentTarget.parentElement.querySelector('.food-image-placeholder');
+              if (ph) ph.style.display = 'flex';
+            }}
+          />
+        ) : null}
+        <div
+          className="food-image-placeholder"
+          style={{ display: item.image ? 'none' : 'flex' }}
+        >
+          <span>🍽️</span>
+        </div>
+
+        {/* Veg / Non-Veg indicator */}
+        <span
+          className={`food-veg-badge ${item.foodType === 'veg' ? 'veg' : 'non-veg'}`}
+          title={item.foodType === 'veg' ? 'Vegetarian' : 'Non-Vegetarian'}
+        >
+          <span className="food-veg-dot" />
+        </span>
       </div>
 
       {/* Food Info */}
       <div className="food-info">
-        <div className="food-header">
-          {/* Veg / Non-veg indicator dot */}
-          <span className={`food-type-dot ${item.foodType === 'veg' ? 'veg' : 'non-veg'}`}></span>
-          <h4 className="food-name">{item.foodName}</h4>
-        </div>
-        <p className="food-description">{item.description}</p>
+        <h4 className="food-name" title={item.foodName}>{item.foodName}</h4>
+        <p className="food-description">
+          {item.description || 'Freshly prepared with authentic ingredients.'}
+        </p>
+
         <div className="food-footer">
           <span className="food-price">₹{item.price}</span>
 
           {item.isAvailable ? (
             quantity === 0 ? (
-              <button className="add-btn" onClick={handleAdd}>
-                <Plus size={16} /> Add
+              <button type="button" className="add-btn" onClick={handleAdd}>
+                <span>Add</span>
+                <Plus size={14} strokeWidth={2.8} />
               </button>
             ) : (
-              // Quantity controls once item is in cart
               <div className="quantity-controls">
-                <button className="qty-btn" onClick={() => removeFromCart(item._id)}>
-                  <Minus size={14} />
+                <button
+                  type="button"
+                  className="qty-btn"
+                  onClick={() => removeFromCart(item._id)}
+                  aria-label="Decrease quantity"
+                >
+                  <Minus size={13} strokeWidth={2.6} />
                 </button>
                 <span className="qty-count">{quantity}</span>
-                <button className="qty-btn" onClick={handleAdd}>
-                  <Plus size={14} />
+                <button
+                  type="button"
+                  className="qty-btn"
+                  onClick={handleAdd}
+                  aria-label="Increase quantity"
+                >
+                  <Plus size={13} strokeWidth={2.6} />
                 </button>
               </div>
             )
@@ -83,4 +107,3 @@ const FoodCard = ({ item, restaurant }) => {
 };
 
 export default FoodCard;
-
