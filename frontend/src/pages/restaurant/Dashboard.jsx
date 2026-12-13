@@ -10,10 +10,10 @@ import {
   Users,
   AlertTriangle,
   ArrowRight,
+  RefreshCw,
 } from 'lucide-react';
 import { useRestaurant } from '../../components/restaurant/DashboardLayout';
 import { getAnalytics, getRestaurantOrders, updateOrderStatus, markNoShow } from '../../services/api';
-import socket from '../../services/socket';
 import Loader from '../../components/Loader';
 
 const Dashboard = () => {
@@ -51,21 +51,6 @@ const Dashboard = () => {
 
   useEffect(() => {
     fetchDashboardData();
-  }, [restaurant?._id]);
-
-  // Listen to Socket.IO live orders
-  useEffect(() => {
-    const handleRefresh = () => {
-      fetchDashboardData();
-    };
-
-    socket.on('new-order', handleRefresh);
-    socket.on('order-updated', handleRefresh);
-
-    return () => {
-      socket.off('new-order', handleRefresh);
-      socket.off('order-updated', handleRefresh);
-    };
   }, [restaurant?._id]);
 
   const handleAdvanceStatus = async (orderId, nextStatus) => {
@@ -162,9 +147,28 @@ const Dashboard = () => {
             </p>
           </div>
 
-          <Link to="/dashboard/orders" className="view-live-site-link">
-            View All Live Orders <ArrowRight size={14} />
-          </Link>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+            <button
+              type="button"
+              className="btn-outline"
+              onClick={fetchDashboardData}
+              disabled={loading}
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.4rem',
+                padding: '0.42rem 0.9rem',
+                fontSize: '0.84rem',
+                borderRadius: '999px',
+              }}
+            >
+              <RefreshCw size={14} className={loading ? 'spin-icon' : ''} />
+              {loading ? 'Refreshing...' : 'Refresh'}
+            </button>
+            <Link to="/dashboard/orders" className="view-live-site-link">
+              View All Orders <ArrowRight size={14} />
+            </Link>
+          </div>
         </div>
 
         {activeOrders.length === 0 ? (

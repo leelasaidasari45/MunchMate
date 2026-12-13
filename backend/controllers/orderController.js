@@ -2,7 +2,6 @@ const Order = require('../models/Order');
 const Menu = require('../models/Menu');
 const Table = require('../models/Table');
 const Restaurant = require('../models/Restaurant');
-const { getIO } = require('../socket/socketInstance');
 
 // ─── Helper: Convert "HH:MM" string to total minutes ─────────────────────────
 const timeToMinutes = (timeStr) => {
@@ -21,12 +20,6 @@ const calculatePrepStart = (arrivalTime, prepMinutes) => {
   const hours = Math.floor(safeMins / 60);
   const mins = safeMins % 60;
   return `${String(hours).padStart(2, '0')}:${String(mins).padStart(2, '0')}`;
-};
-
-// ─── Helper: Emit socket event safely ─────────────────────────────────────────
-const emitEvent = (room, event, data) => {
-  const io = getIO();
-  if (io) io.to(room).emit(event, data);
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -191,16 +184,6 @@ const createOrder = async (req, res) => {
     await order.populate('table', 'tableNumber capacity');
     await order.populate('restaurant', 'restaurantName address city');
 
-    // ── 11. Notify restaurant in real-time via Socket.IO ──────────────────────
-    emitEvent(`restaurant-${restaurantId}`, 'new-order', {
-      orderId: order._id,
-      customerName: req.user.name,
-      arrivalTime,
-      bookingDate,
-      totalAmount,
-      itemCount: orderItems.length,
-    });
-
     res.status(201).json({
       message: 'Order created successfully! Please complete the advance payment.',
       order,
@@ -265,13 +248,6 @@ const processPayment = async (req, res) => {
 
     await order.populate('table', 'tableNumber capacity');
     await order.populate('restaurant', 'restaurantName address');
-
-    // Notify the restaurant of the confirmed + paid order
-    emitEvent(`restaurant-${order.restaurant._id}`, 'order-updated', {
-      orderId: order._id,
-      orderStatus: 'Scheduled',
-      message: 'Customer has completed advance payment',
-    });
 
     res.status(200).json({
       message: 'Payment successful! Your table and food are confirmed.',
@@ -381,7 +357,6 @@ const getRestaurantOrders = async (req, res) => {
 // @route   PUT /api/orders/:id/status
 // @access  Protected — Restaurant Owner only
 // @desc    Update order status (Preparing → Ready → Completed etc.)
-//          Sends real-time update to the customer via Socket.IO
 // ─────────────────────────────────────────────────────────────────────────────
 const updateOrderStatus = async (req, res) => {
   try {
@@ -444,21 +419,6 @@ const updateOrderStatus = async (req, res) => {
     order.orderStatus = status;
     await order.save();
 
-    // ── 🔴 Real-time notification to the CUSTOMER ─────────────────────────────
-    // Emit to the customer's order room so their status page updates live
-    emitEvent(`order-${order._id}`, 'order-status-updated', {
-      orderId: order._id,
-      orderStatus: status,
-      message: getStatusMessage(status),
-      updatedAt: new Date(),
-    });
-
-    // Also notify the restaurant room (for other dashboard views)
-    emitEvent(`restaurant-${order.restaurant._id}`, 'order-updated', {
-      orderId: order._id,
-      orderStatus: status,
-    });
-
     res.status(200).json({
       message: `Order status updated to "${status}"`,
       order,
@@ -502,13 +462,6 @@ const cancelOrder = async (req, res) => {
 
     await order.save();
 
-    // Notify the restaurant about the cancellation
-    emitEvent(`restaurant-${order.restaurant}`, 'order-updated', {
-      orderId: order._id,
-      orderStatus: 'Cancelled',
-      message: 'Customer cancelled their order',
-    });
-
     res.status(200).json({
       message: 'Order cancelled successfully',
       refundStatus: order.refundStatus,
@@ -543,13 +496,6 @@ const markNoShow = async (req, res) => {
     order.orderStatus = 'No-show';
     order.noShowAt    = new Date();
     await order.save();
-
-    // Notify the customer
-    emitEvent(`order-${order._id}`, 'order-status-updated', {
-      orderId: order._id,
-      orderStatus: 'No-show',
-      message: 'Your order has been marked as no-show.',
-    });
 
     res.status(200).json({ message: 'Order marked as no-show', order });
   } catch (error) {
@@ -653,19 +599,6 @@ const getAnalytics = async (req, res) => {
   } catch (error) {
     res.status(500).json({ message: 'Server error', error: error.message });
   }
-};
-
-// ─── Helper: Friendly status messages sent to customer via Socket.IO ──────────
-const getStatusMessage = (status) => {
-  const messages = {
-    Scheduled:  'Your order is confirmed and scheduled!',
-    Preparing:  'The kitchen has started preparing your food!',
-    Ready:      'Your food is ready! Please arrive at the restaurant.',
-    Completed:  'Thank you for dining with us!',
-    Cancelled:  'Your order has been cancelled.',
-    'No-show':  'Your order was marked as no-show.',
-  };
-  return messages[status] || `Order status updated to ${status}`;
 };
 
 module.exports = {

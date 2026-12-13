@@ -10,7 +10,7 @@ import '../styles/Navbar.css';
 // If you have a custom logo image URL, paste it here. If left empty,
 // the SVG chef hat badge matching the reference design is displayed.
 // ----------------------------------------------------------------------------
-const CUSTOM_LOGO_IMAGE = "https://i.ibb.co/TB9BGkcc/Munch-Mate-Smart-Dining-Logo.png";
+const CUSTOM_LOGO_IMAGE = "https://i.ibb.co/9mB5zwTx/Munch-Mate-Smart-Dining-Logo.png";
 
 const Navbar = () => {
   const { user, logout } = useAuth();

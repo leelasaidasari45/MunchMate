@@ -3,13 +3,9 @@ const dotenv = require('dotenv');
 dotenv.config();
 
 const express = require('express');
-const http = require('http');
-const { Server } = require('socket.io');
 const cors = require('cors');
 
 const connectDB = require('./config/db');
-const socketHandler = require('./socket/socket');
-const { setIO } = require('./socket/socketInstance'); // Shared io instance for controllers
 const { errorHandler, notFound } = require('./middleware/errorMiddleware');
 
 // Import all routes
@@ -95,27 +91,9 @@ app.get('/api/health', (req, res) => {
 app.use(notFound);     // Handles requests to routes that don't exist (404)
 app.use(errorHandler); // Handles all other errors
 
-// ─── HTTP Server + Socket.IO ──────────────────────────────────────────────────
-// We wrap Express in an HTTP server so Socket.IO can share the same port
-const server = http.createServer(app);
-
-const io = new Server(server, {
-  cors: {
-    origin: checkOrigin,
-    methods: ['GET', 'POST'],
-    credentials: true,
-  },
-});
-
-// Attach Socket.IO event handlers
-socketHandler(io);
-
-// Store io in the shared instance so controllers can emit events
-setIO(io);
-
 // ─── Start Server ─────────────────────────────────────────────────────────────
 const PORT = process.env.PORT || 5000;
-server.listen(PORT, () => {
+app.listen(PORT, () => {
   console.log(`🚀 MunchMate Backend running on http://localhost:${PORT}`);
   console.log(`📡 Environment: ${process.env.NODE_ENV}`);
 });

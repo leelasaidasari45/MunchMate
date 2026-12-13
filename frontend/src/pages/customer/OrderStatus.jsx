@@ -1,8 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { Check, Clock, Utensils, AlertTriangle, ArrowLeft, XCircle } from 'lucide-react';
+import { Check, RefreshCw, AlertTriangle, ArrowLeft, XCircle } from 'lucide-react';
 import { getOrderById, cancelOrder } from '../../services/api';
-import socket from '../../services/socket';
 import Loader from '../../components/Loader';
 import '../../styles/OrderStatus.css';
 
@@ -19,53 +18,37 @@ const OrderStatus = () => {
 
   const [order, setOrder] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState('');
   const [cancelling, setCancelling] = useState(false);
   const [statusMessage, setStatusMessage] = useState('');
+  const [lastUpdated, setLastUpdated] = useState(null);
+
+  const fetchOrder = async (isManualRefresh = false) => {
+    try {
+      if (isManualRefresh) {
+        setRefreshing(true);
+      } else {
+        setLoading(true);
+      }
+      setError('');
+      const { data } = await getOrderById(id);
+      const fetchedOrder = data.order || data;
+      setOrder(fetchedOrder);
+      setLastUpdated(new Date());
+      if (isManualRefresh) {
+        setStatusMessage(`Status updated to "${fetchedOrder.orderStatus}".`);
+      }
+    } catch (err) {
+      setError(err.response?.data?.message || 'Failed to load order status.');
+    } finally {
+      setLoading(false);
+      setRefreshing(false);
+    }
+  };
 
   useEffect(() => {
-    const fetchOrder = async () => {
-      try {
-        setLoading(true);
-        setError('');
-        const { data } = await getOrderById(id);
-        setOrder(data.order || data);
-      } catch (err) {
-        setError(err.response?.data?.message || 'Failed to load order status.');
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchOrder();
-
-    // ─── Socket.IO Live Status Subscription ────────────────────────────────
-    const token = localStorage.getItem('munchmate_token');
-    socket.auth = { token };
-
-    if (!socket.connected) {
-      socket.connect();
-    }
-
-    // Join order room for real-time updates
-    socket.emit('join-order', id);
-
-    // Listen for live status change broadcasts from backend
-    const handleStatusUpdate = (data) => {
-      if (data.orderId === id) {
-        setOrder((prev) => (prev ? { ...prev, orderStatus: data.orderStatus } : prev));
-        if (data.message) {
-          setStatusMessage(data.message);
-        }
-      }
-    };
-
-    socket.on('order-status-updated', handleStatusUpdate);
-
-    return () => {
-      socket.emit('leave-order', id);
-      socket.off('order-status-updated', handleStatusUpdate);
-    };
+    fetchOrder(false);
   }, [id]);
 
   const handleCancel = async () => {
@@ -118,8 +101,21 @@ const OrderStatus = () => {
           </p>
         </div>
 
-        <div className="live-indicator">
-          <span className="pulse-dot"></span> Live Tracking
+        <div className="refresh-status-wrap">
+          <button
+            type="button"
+            className={`refresh-status-btn ${refreshing ? 'is-refreshing' : ''}`}
+            onClick={() => fetchOrder(true)}
+            disabled={refreshing}
+          >
+            <RefreshCw size={15} className={refreshing ? 'spin-icon' : ''} />
+            <span>{refreshing ? 'Refreshing...' : 'Refresh Status'}</span>
+          </button>
+          {lastUpdated && (
+            <span className="last-updated-text">
+              Updated {lastUpdated.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}
+            </span>
+          )}
         </div>
       </div>
 

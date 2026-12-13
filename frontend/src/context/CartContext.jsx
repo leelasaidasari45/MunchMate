@@ -24,16 +24,35 @@ export const CartProvider = ({ children }) => {
     localStorage.setItem('munchmate_cart_restaurant', JSON.stringify(cartRestaurant));
   }, [cartItems, cartRestaurant]);
 
+  // Clear stale restaurant reference if cart is empty (fixes stuck localStorage state)
+  useEffect(() => {
+    if (cartItems.length === 0 && cartRestaurant !== null) {
+      setCartRestaurant(null);
+    }
+  }, [cartItems.length, cartRestaurant]);
+
   // Add an item to cart
   // If the item is from a different restaurant, ask the user to confirm clearing the cart
-  const addToCart = (item, restaurant) => {
-    // If cart has items from a different restaurant, warn the user
-    if (cartRestaurant && cartRestaurant._id !== restaurant._id) {
+  const addToCart = (item, restaurant, forceReplace = false) => {
+    // Only warn if cart actually has items from a different restaurant
+    if (
+      !forceReplace &&
+      cartItems.length > 0 &&
+      cartRestaurant &&
+      cartRestaurant._id !== restaurant._id
+    ) {
       return { conflict: true, restaurant }; // Return conflict signal
     }
 
+    // Replace cart completely when user confirms switching restaurants
+    if (forceReplace) {
+      setCartRestaurant(restaurant);
+      setCartItems([{ ...item, quantity: 1 }]);
+      return { conflict: false };
+    }
+
     // Set the restaurant info if cart is empty
-    if (cartItems.length === 0) {
+    if (cartItems.length === 0 || !cartRestaurant) {
       setCartRestaurant(restaurant);
     }
 
@@ -54,17 +73,26 @@ export const CartProvider = ({ children }) => {
   const removeFromCart = (itemId) => {
     setCartItems((prev) => {
       const existing = prev.find((i) => i._id === itemId);
-      if (existing && existing.quantity > 1) {
-        return prev.map((i) => (i._id === itemId ? { ...i, quantity: i.quantity - 1 } : i));
+      const next =
+        existing && existing.quantity > 1
+          ? prev.map((i) => (i._id === itemId ? { ...i, quantity: i.quantity - 1 } : i))
+          : prev.filter((i) => i._id !== itemId);
+      if (next.length === 0) {
+        setCartRestaurant(null);
       }
-      // Remove completely if quantity reaches 0
-      return prev.filter((i) => i._id !== itemId);
+      return next;
     });
   };
 
   // Remove an item completely from the cart
   const removeItemCompletely = (itemId) => {
-    setCartItems((prev) => prev.filter((i) => i._id !== itemId));
+    setCartItems((prev) => {
+      const next = prev.filter((i) => i._id !== itemId);
+      if (next.length === 0) {
+        setCartRestaurant(null);
+      }
+      return next;
+    });
   };
 
   // Clear the entire cart (used after order is placed or when switching restaurants)

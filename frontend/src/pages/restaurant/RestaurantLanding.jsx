@@ -92,7 +92,7 @@ const RestaurantLanding = () => {
             </div>
             <h3>Real-Time Kitchen Console</h3>
             <p>
-              Live dashboard tracks orders by status (`Scheduled` ➔ `Preparing` ➔ `Ready`). One-click status updates notify customers via live WebSocket notifications.
+              Dashboard tracks orders by status (`Scheduled` ➔ `Preparing` ➔ `Ready`). One-click status updates are immediately available to customers when they refresh.
             </p>
           </div>
 

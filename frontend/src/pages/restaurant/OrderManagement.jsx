@@ -1,8 +1,7 @@
 import { useState, useEffect } from 'react';
-import { Flame, CheckCircle2, AlertTriangle, Clock, Users, Phone, Bell } from 'lucide-react';
+import { Flame, CheckCircle2, AlertTriangle, Clock, Users, Phone, RefreshCw } from 'lucide-react';
 import { useRestaurant } from '../../components/restaurant/DashboardLayout';
 import { getRestaurantOrders, updateOrderStatus, markNoShow } from '../../services/api';
-import socket from '../../services/socket';
 import Loader from '../../components/Loader';
 
 const TABS = ['All Active', 'Scheduled', 'Preparing', 'Ready'];
@@ -35,21 +34,6 @@ const OrderManagement = () => {
 
   useEffect(() => {
     fetchOrders();
-  }, [restaurant?._id]);
-
-  // Live Socket.IO Updates
-  useEffect(() => {
-    const handleRefresh = () => {
-      fetchOrders();
-    };
-
-    socket.on('new-order', handleRefresh);
-    socket.on('order-updated', handleRefresh);
-
-    return () => {
-      socket.off('new-order', handleRefresh);
-      socket.off('order-updated', handleRefresh);
-    };
   }, [restaurant?._id]);
 
   const handleUpdateStatus = async (orderId, newStatus) => {
@@ -95,7 +79,7 @@ const OrderManagement = () => {
             </p>
           </div>
 
-          <div style={{ display: 'flex', gap: '0.5rem' }}>
+          <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', flexWrap: 'wrap' }}>
             {TABS.map((tab) => (
               <button
                 key={tab}
@@ -106,6 +90,23 @@ const OrderManagement = () => {
                 {tab}
               </button>
             ))}
+            <button
+              type="button"
+              className="btn-outline"
+              onClick={fetchOrders}
+              disabled={loading}
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.4rem',
+                padding: '0.45rem 0.9rem',
+                fontSize: '0.84rem',
+                borderRadius: '999px',
+              }}
+            >
+              <RefreshCw size={14} className={loading ? 'spin-icon' : ''} />
+              {loading ? 'Refreshing...' : 'Refresh'}
+            </button>
           </div>
         </div>
       </div>

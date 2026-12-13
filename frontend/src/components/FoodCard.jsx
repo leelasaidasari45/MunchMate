@@ -23,7 +23,7 @@ const FoodCard = ({ item, restaurant }) => {
         'Your cart has items from another restaurant. Clear cart and add this item?'
       );
       if (confirm) {
-        addToCart(item, restaurant);
+        addToCart(item, restaurant, true);
       }
     }
   };

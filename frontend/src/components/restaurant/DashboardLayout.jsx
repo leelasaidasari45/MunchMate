@@ -11,11 +11,9 @@ import {
   ExternalLink,
   Menu,
   X,
-  Bell,
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { getMyRestaurant, toggleRestaurantAvailability } from '../../services/api';
-import socket from '../../services/socket';
 import Loader from '../Loader';
 import '../../styles/RestaurantDashboard.css';
 
@@ -32,7 +30,6 @@ const DashboardLayout = ({ children }) => {
   const [loading, setLoading] = useState(true);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [toggling, setToggling] = useState(false);
-  const [newOrderNotice, setNewOrderNotice] = useState(null);
 
   // Fetch restaurant profile
   const fetchRestaurant = async () => {
@@ -53,35 +50,6 @@ const DashboardLayout = ({ children }) => {
   useEffect(() => {
     fetchRestaurant();
   }, []);
-
-  // Socket.IO Room for Live Restaurant Orders
-  useEffect(() => {
-    if (!restaurant?._id) return;
-
-    const token = localStorage.getItem('munchmate_token');
-    socket.auth = { token };
-
-    if (!socket.connected) {
-      socket.connect();
-    }
-
-    socket.emit('join-restaurant', restaurant._id);
-
-    const handleNewOrder = (data) => {
-      setNewOrderNotice(`New Order #${data.orderId.slice(-6).toUpperCase()} received for ${data.arrivalTime}!`);
-      setTimeout(() => setNewOrderNotice(null), 8000);
-    };
-
-    socket.on('new-order', handleNewOrder);
-    socket.on('order-updated', (data) => {
-      // Refresh restaurant orders if needed
-    });
-
-    return () => {
-      socket.emit('leave-restaurant', restaurant._id);
-      socket.off('new-order', handleNewOrder);
-    };
-  }, [restaurant?._id]);
 
   const handleToggleAvailability = async () => {
     if (!restaurant) return;
@@ -241,25 +209,6 @@ const DashboardLayout = ({ children }) => {
               )}
             </div>
           </header>
-
-          {/* Real-time Order Alert Notification */}
-          {newOrderNotice && (
-            <div
-              style={{
-                background: '#FEF3C7',
-                borderBottom: '1px solid #FCD34D',
-                padding: '0.75rem 2rem',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '0.6rem',
-                color: '#92400E',
-                fontWeight: 700,
-                fontSize: '0.9rem',
-              }}
-            >
-              <Bell size={18} /> {newOrderNotice}
-            </div>
-          )}
 
           {/* Page Body */}
           <div className="dash-page-body">{children}</div>
